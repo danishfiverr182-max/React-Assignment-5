@@ -1,0 +1,109 @@
+/* like-container – required CSS class */
+.like-container {
+  background: var(--fb-white); border-radius: var(--radius-lg);
+  box-shadow: var(--fb-shadow-card); border: 1px solid var(--fb-border-light);
+  overflow: hidden; transition: box-shadow .2s ease;
+}
+.like-container:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+
+/* ── Post Header: avatar thumbnail + Name + Category ── */
+.product-card-header {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+}
+.product-avatar {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--fb-border-light);
+}
+.product-avatar-img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.product-info { display: flex; flex-direction: column; flex: 1; }
+.product-username {
+  font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.product-username:hover { text-decoration: underline; }
+.product-category { font-size: 12px; color: var(--fb-text-secondary); }
+.product-badge {
+  background: var(--fb-border-light); color: var(--fb-text-secondary);
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: var(--radius-full);
+}
+
+/* ── Post Body: Description text ── */
+.product-post-body {
+  padding: 4px 16px 12px;
+}
+.product-description {
+  font-size: 15px; color: var(--fb-text-primary);
+  line-height: 1.5; margin: 0;
+}
+
+/* ── Post Image: full-width real photo ── */
+.product-image-area {
+  width: 100%;
+  border-top: 1px solid var(--fb-border-light);
+  border-bottom: 1px solid var(--fb-border-light);
+  overflow: hidden;
+  max-height: 320px;
+}
+.product-real-image {
+  width: 100%; height: 320px;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+.like-container:hover .product-real-image { transform: scale(1.03); }
+
+/* like-reactions-bar */
+.like-reactions-bar {
+  padding: 8px 16px; min-height: 36px; display: flex; align-items: center;
+}
+.like-reaction-display { display: flex; align-items: center; gap: 6px; }
+.reaction-emoji {
+  background: var(--fb-blue); border-radius: var(--radius-full);
+  width: 22px; height: 22px; display: flex;
+  align-items: center; justify-content: center; font-size: 13px;
+}
+
+/* like-count – required CSS class */
+.like-count {
+  font-size: 15px; color: var(--fb-text-secondary);
+  cursor: pointer; transition: color .15s;
+}
+.like-count:hover { text-decoration: underline; }
+.like-count.no-likes { font-style: italic; font-size: 14px; cursor: default; }
+.like-count.no-likes:hover { text-decoration: none; }
+
+.card-divider { height: 1px; background: var(--fb-border-light); margin: 0 16px; }
+
+.like-actions-row { display: flex; padding: 4px 8px; gap: 4px; }
+
+/* like-button – required CSS class */
+.like-button,
+.action-button {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; flex: 1; padding: 8px 12px;
+  border: none; background: transparent; border-radius: var(--radius-md);
+  cursor: pointer; font-size: 15px; font-weight: 600;
+  color: var(--fb-text-secondary); font-family: inherit;
+  transition: background .15s, color .15s, transform .1s;
+}
+.like-button:hover, .action-button:hover {
+  background: var(--fb-hover); color: var(--fb-text-primary);
+}
+.like-button:active, .action-button:active { transform: scale(.97); }
+
+.like-button.liked { color: var(--fb-blue); }
+.like-button.liked:hover { background: var(--fb-blue-light); color: var(--fb-blue-hover); }
+
+.like-icon { font-size: 18px; transition: transform .2s ease; }
+.like-button:hover .like-icon { transform: scale(1.2); }
+.like-button.liked .like-icon { animation: likeAnimation .3s ease; }
+
+@keyframes likeAnimation {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
